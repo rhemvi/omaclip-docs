@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+import Keycaps from '../components/Keycaps.astro';
+import Demo from '../components/Demo.astro';
+import Install from '../components/Install.astro';
+
+const docs = `${import.meta.env.BASE_URL}docs/`;
+const features = [
+  { title: 'History at your fingertips', href: 'keyboard-shortcuts', icon: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 15h6', text: 'Preview an image with Space, pin a snippet with P, or press Ctrl+1 through 9 to copy a numbered entry.' },
+  { title: 'Direct, encrypted sync', href: 'sync-and-privacy', icon: 'M12 3 3 7v5c0 5 5 8 9 10 4-2 9-5 9-10V7ZM8 12l3 3 5-6', text: 'Use a shared passphrase to connect over HTTPS on your network. No cloud account. Prefer one machine? Turn sync off.' },
+  { title: 'At home on Omarchy', href: 'omarchy-themes', icon: 'M12 22A10 10 0 1 1 22 12c0 3-2 4-4 4h-2a2 2 0 0 0-2 2c0 1 2 4-2 4ZM6.5 12h.1m2-5h.1m5-.5h.1m3.5 4h.1', text: 'Switch your Omarchy theme and the window and tray icon follow along. Add a copy hook to paste into the previous window.' },
+];
+---
+
+<Page title="Omaclip — Clipboard history and sync for Linux and macOS" description="Copy here, paste anywhere. Omaclip keeps text and image history in memory and syncs directly between your computers over HTTPS.">
+  <section class="relative isolate py-[clamp(4.5rem,6.6vw,6.5rem)] max-md:pt-12 max-md:pb-4 max-md:text-center" aria-labelledby="title">
+    <a class="inline-flex items-center gap-2.5 rounded-full border border-accent/20 bg-highlight/50 px-3 py-1.5 text-[13px] font-medium text-ink hover:border-violet-400" href="https://github.com/rhemvi/omaclip/releases/tag/v0.11.0">
+      <span class="size-1.5 rounded-full bg-accent ring-3 ring-accent/15"></span>
+      <span class="font-mono text-xs font-semibold text-accent">v0.11.0</span><span class="border-l border-accent/25 pl-2.5">System tray support</span>
+      <svg class="size-3.5 text-accent" aria-hidden="true"><use href="#external"/></svg>
+    </a>
+    <h1 id="title" class="mt-6 text-[clamp(2.4rem,5.75vw,4.85rem)] leading-[1.055] font-[740] tracking-[-.057em] max-md:text-[clamp(2.25rem,11.3vw,4.5rem)]">Copy here.<br/><span class="bg-linear-to-r from-[#5e3ee9] to-[#8955fa] dark:from-[#9f87ff] dark:to-[#d4a3ff] bg-clip-text text-transparent">Paste anywhere.</span></h1>
+    <p class="mt-6 max-w-[min(48%,510px)] text-[clamp(1rem,1.42vw,1.22rem)] leading-[1.63] tracking-[-.018em] text-secondary max-md:mx-auto max-md:mt-5 max-md:max-w-[470px] max-md:text-pretty">A keyboard-first clipboard manager for Linux and macOS. Keep text and images in your history and sync them securely across your machines.</p>
+    <div class="mt-8 flex flex-wrap gap-3 max-md:mt-6 max-md:justify-center">
+      <a class="action border-[#5936d8] bg-primary text-white shadow-[inset_0_1px_1px_#ffffff57,0_4px_12px_#6946df35] hover:bg-violet-700 hover:text-white" href="#install">
+        <svg class="size-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Install Omaclip
+      </a>
+      <a class="action border-line bg-surface hover:border-violet-300" href={docs}>
+        <svg class="size-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read the docs
+      </a>
+    </div>
+    <Keycaps />
+  </section>
+  <Demo />
+  <section id="features" class="grid gap-10 py-18 md:grid-cols-3 md:gap-[5%] md:py-24" aria-label="Features">
+    {features.map(({title, href, icon, text}) => (
+      <div>
+        <svg class="mb-5 size-11 rounded-xl bg-highlight p-2.5 text-accent" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" fill="none" aria-hidden="true"><path d={icon}/></svg>
+        <h2 class="mb-3 text-[1.375rem] font-semibold tracking-[-.035em]"><a class="inline-flex items-center gap-2" href={`${docs}#${href}`}>{title}<svg class="size-4 shrink-0 text-accent" aria-hidden="true"><use href="#right"/></svg></a></h2>
+        <p class="leading-relaxed text-secondary">{text}</p>
+      </div>
+    ))}
+  </section>
+  <Install />
+</Page>

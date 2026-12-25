@@ -1,0 +1,36 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section id="demo" class="relative isolate overflow-hidden rounded-[26px] border border-violet-300/50 bg-violet-200 p-[4.3%] shadow-[0_20px_60px_-34px_#513aa377] max-sm:rounded-2xl" aria-label="Omaclip video demo">
+  <img class="absolute inset-0 -z-10 size-full dark:brightness-75" src={`${base}silk.svg`} alt="" />
+  <div class="relative overflow-hidden rounded-xl bg-night shadow-[0_15px_48px_-10px_#23134cb3] ring-1 ring-black/20 max-sm:rounded-md">
+    <video class="block aspect-video w-full" playsinline controls preload="none" width="2560" height="1440" poster={`${base}demo.webp`} src={`${base}omaclip.mp4`} aria-label="Omaclip on Omarchy: preview an image, switch themes, paste into an editor and browse remote history. Silent demonstration.">
+      <a href={`${base}omaclip.mp4`}>Download the Omaclip demo</a>
+    </video>
+    <button hidden type="button" class="absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-3 rounded-full border border-line bg-surface/95 py-3.5 pr-5 pl-4 text-[15px] font-semibold whitespace-nowrap text-ink shadow-xl backdrop-blur-md transition hover:scale-105 hover:bg-surface max-sm:gap-2 max-sm:px-3 max-sm:py-2 max-sm:text-xs motion-reduce:transition-none" aria-label="Play Omaclip demo, 37 seconds">
+      <svg class="size-6 text-accent max-sm:size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.7 1.7 0 0 1 2.6-1.45l12 7.3a1.7 1.7 0 0 1 0 2.9l-12 7.3A1.7 1.7 0 0 1 6 19.3Z"/></svg>
+      Watch demo <span class="border-l border-line pl-3 font-mono text-xs font-medium text-secondary max-sm:pl-2">0:37</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  const demo = document.querySelector('video')!;
+  const play = document.querySelector<HTMLButtonElement>('#demo button')!;
+  demo.controls = false;
+  play.hidden = false;
+  demo.classList.add('cursor-pointer');
+  function start() {
+    demo.removeEventListener('click', start);
+    play.hidden = true;
+    demo.controls = true;
+    demo.classList.remove('cursor-pointer');
+    demo.focus();
+    demo.play().catch(() => {
+      if (demo.error) window.location.assign(demo.src);
+    });
+  }
+  play.addEventListener('click', start);
+  demo.addEventListener('click', start);
+</script>

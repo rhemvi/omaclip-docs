@@ -1,0 +1,24 @@
+<button type="button" class="copy-code" aria-label="Copy command">
+  <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+  <span aria-live="polite">Copy</span>
+</button>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-code')) {
+    const example = button.closest('.example')!;
+    const label = button.querySelector('span')!;
+    let timer: number;
+    button.addEventListener('click', async () => {
+      const code = example.querySelector('pre:not([hidden])')!;
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        label.textContent = 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        label.textContent = 'Selected';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => label.textContent = 'Copy', 1800);
+    });
+  }
+</script>

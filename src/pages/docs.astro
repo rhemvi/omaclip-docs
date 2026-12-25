@@ -1,0 +1,89 @@
+---
+import Page from '../layouts/Page.astro';
+import InstallCommands from '../components/InstallCommands.astro';
+import CopyButton from '../components/CopyButton.astro';
+import { Content as Examples, getHeadings as exampleHeadings } from '../../examples/README.md';
+import launcher from '../../examples/mesh/start.sh?raw';
+import { Content, getHeadings } from '../guide.md';
+import '../styles/docs.css';
+
+const chapters = [
+  { slug: 'installation', text: 'Installation' },
+  ...[...exampleHeadings(), ...getHeadings()].filter(heading => heading.depth === 2),
+];
+---
+
+<Page title="Omaclip documentation — Installation, shortcuts and sync" description="Install Omaclip, recover a previous copy, connect two machines over a LAN or VPN, and configure shortcuts, themes, hooks and the system tray.">
+  <div class="docs">
+    <nav class="chapters" aria-label="Documentation">
+      <a class="label" href="#top">Omaclip guide</a>
+      <button aria-controls="chapters" aria-expanded="false">On this page <span></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div id="chapters">
+        {chapters.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+      </div>
+    </nav>
+    <article>
+      <h1>Omaclip documentation</h1>
+      <p class="lead">Keep a history of copied text and images on Linux and macOS. Use it on one computer or share recent entries directly between trusted machines.</p>
+      <p>Already installed? <a href="#run-the-examples">Try the examples</a> or jump to <a href="#keyboard-shortcuts">keyboard shortcuts</a>.</p>
+      <h2 id="installation">Installation</h2>
+      <p>Choose <strong>AUR</strong> on Arch or Omarchy. On other Linux distributions or macOS 13 and later, use the <a href="https://github.com/rhemvi/omaclip/blob/master/install.sh">install script</a> with Bash, or download a binary under <strong>Manual</strong>.</p>
+      <InstallCommands />
+      <p>The script uses <code>sudo</code> to install the binary and Linux dependencies. Manual Linux installs need GTK 3, WebKit2GTK 4.1 and either <code>wl-clipboard</code> (Wayland) or <code>xclip</code> (X11). macOS already includes WebKit.</p>
+      <details>
+        <summary>Manual Linux dependencies by distribution</summary>
+        <p>These commands assume Wayland. On X11 replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
+        <pre><code>{`# Debian / Ubuntu
+sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 wl-clipboard
+
+# Arch / Omarchy
+sudo pacman -S --needed gtk3 webkit2gtk-4.1 wl-clipboard
+
+# Fedora / RHEL
+sudo dnf install gtk3 webkit2gtk4.1 wl-clipboard
+
+# openSUSE
+sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
+      </details>
+      <h3>First launch</h3>
+      <p>Check the install with <code>omaclip --version</code>. Run <code>omaclip</code> and choose a <a href="#set-a-passphrase">shared passphrase</a> to enable sync. For a single computer, run <code>omaclip --remote-clipboards-disable</code> instead. This skips passphrase setup and keeps networking off.</p>
+      <Examples />
+      <p>Save this as <code>start.sh</code> or <a download="start.sh" href={`data:text/plain;charset=utf-8,${encodeURIComponent(launcher)}`}>download the launcher</a> on each machine.</p>
+      <div class="example">
+        <div class="bar">examples/mesh/start.sh <CopyButton /></div>
+        <pre><code>{launcher.trimEnd()}</code></pre>
+      </div>
+      <Content />
+      <a class="text-link" href="#top">Back to top ↑</a>
+    </article>
+  </div>
+</Page>
+
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.chapters button')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#chapters a')];
+  const headings = links.map(link => document.getElementById(link.hash.slice(1))!);
+  const current = menu.querySelector('span')!;
+  let active: HTMLAnchorElement | undefined;
+  function updateChapter() {
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const index = atEnd ? links.length - 1 : headings.findLastIndex(heading => heading.getBoundingClientRect().top <= 110);
+    const link = links[index];
+    if (active === link) return;
+    active?.removeAttribute('aria-current');
+    active = link;
+    active?.setAttribute('aria-current', 'location');
+    current.textContent = active?.textContent ?? '';
+  }
+  updateChapter();
+  window.addEventListener('scroll', updateChapter, { passive: true });
+  window.addEventListener('resize', updateChapter);
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
+  for (const link of links) link.addEventListener('click', () => menu.setAttribute('aria-expanded', 'false'));
+  menu.parentElement!.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+    }
+  });
+</script>

@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+  --color-paper: #faf9ff;
+  --color-ink: #17152b;
+  --color-secondary: #55536b;
+  --color-accent: #6441e9;
+  --color-line: #e2dfef;
+  --color-night: #19172b;
+  --color-surface: #fff;
+  --color-tint: var(--color-violet-50);
+  --color-highlight: var(--color-violet-100);
+  --color-code: var(--color-violet-900);
+  --color-primary: #6441e9;
+}
+
+@layer base {
+  html { @apply scroll-pt-8 motion-safe:scroll-smooth max-[880px]:scroll-pt-18; }
+  html[data-theme=dark] {
+    color-scheme: dark;
+    --color-paper: #100f1c;
+    --color-ink: #f6f4ff;
+    --color-secondary: #bcb8d2;
+    --color-accent: #b39aff;
+    --color-line: #353149;
+    --color-night: #1b192d;
+    --color-surface: #1c1a2e;
+    --color-tint: #25213c;
+    --color-highlight: #34285c;
+    --color-code: #d3bfff;
+  }
+  button, select { @apply cursor-pointer; }
+  a:hover, button:hover { @apply motion-safe:transition-colors; }
+  a:hover, a[aria-current] { @apply text-accent; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-accent; }
+  pre { @apply overflow-x-auto font-mono text-[.875rem] leading-relaxed max-sm:text-[.78rem]; }
+}
+
+@utility wrap { @apply mx-auto w-[89%] max-w-[1160px] max-md:w-[90%]; }
+@utility brand { @apply flex items-center gap-2 text-[1.55rem] font-[750] tracking-[-.055em] text-ink; }
+@utility label { @apply font-mono text-xs font-semibold tracking-[.13em] text-accent uppercase; }
+@utility heading { @apply text-[clamp(2rem,4vw,3.2rem)] leading-[1.08] font-bold tracking-[-.055em] text-balance; }
+@utility action { @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl border px-6 text-[.975rem] font-semibold tracking-[-.015em] shadow-xs motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 max-sm:min-h-12 max-sm:gap-2 max-sm:px-3.5 max-sm:text-sm max-[365px]:gap-1.5 max-[365px]:px-2 max-[365px]:text-[13px]; }
+@utility example { @apply overflow-hidden rounded-2xl border border-white/10 bg-night text-violet-50 shadow-lg shadow-indigo-950/10; }
+@utility bar { @apply flex min-h-13 items-center justify-between gap-2 border-b border-white/10 bg-white/4 px-5 font-mono text-[.82rem] text-violet-200 max-sm:px-3; }
+@utility copy-code { @apply inline-flex items-center gap-1.5 py-2 text-violet-200 hover:text-white; }
+
+@layer components {
+  .example pre { @apply px-5 py-6 whitespace-pre-wrap wrap-anywhere; }
+  .installer .bar { @apply font-sans text-sm font-medium; }
+  .installer [role=group] { @apply flex gap-5 max-sm:gap-3; }
+  .installer [aria-pressed] { @apply border-b-2 border-transparent py-4 text-violet-200/75 hover:text-white; }
+  .installer [aria-pressed=true] { @apply border-violet-400 text-white; }
+  .installer select { @apply mt-4 ml-5 rounded-lg border border-white/20 bg-night px-3 py-1 text-sm; }
+  .installer pre::before { content: '$ '; @apply font-semibold text-violet-400; }
+  .installer .hint { @apply border-t border-white/10 px-5 py-3 text-[.82rem] leading-relaxed text-violet-200/85; }
+}

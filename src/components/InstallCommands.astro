@@ -1,0 +1,49 @@
+---
+import CopyButton from './CopyButton.astro';
+
+const methods = [
+  { name: 'AUR', code: 'yay -S omaclip-bin', note: 'Recommended for Arch Linux and Omarchy.' },
+  { name: 'Script', code: 'curl -fsSL https://raw.githubusercontent.com/rhemvi/omaclip/master/install.sh | bash', note: 'Detects Linux or macOS and installs to /usr/local/bin.' },
+  { name: 'Manual', code: '', note: 'Install Linux dependencies first. On macOS, use Ventura or newer.' },
+];
+const platforms = [
+  ['Linux · x64', 'linux-amd64'], ['Linux · ARM64', 'linux-arm64'],
+  ['macOS · Apple silicon', 'darwin-arm64'], ['macOS · Intel', 'darwin-amd64'],
+];
+const manual = platforms.map(([, target]) => `curl -fL https://github.com/rhemvi/omaclip/releases/latest/download/omaclip-${target} -o omaclip &&
+  sudo install -m 755 omaclip /usr/local/bin/omaclip`);
+---
+
+<div class="example installer">
+  <div class="bar">
+    <div role="group" aria-label="Installation method">
+      {methods.map(({ name }, i) => <button type="button" aria-pressed={i === 0}>{name}</button>)}
+    </div>
+    <CopyButton />
+  </div>
+  <select aria-label="Operating system and architecture" hidden>
+    {platforms.map(([name]) => <option>{name}</option>)}
+  </select>
+  {[...methods.slice(0, -1).map(method => method.code), ...manual].map((code, i) => (
+    <pre hidden={i !== 0}><code>{code}</code></pre>
+  ))}
+  {methods.map(({ note }, i) => <div class="hint" hidden={i !== 0}>{note}</div>)}
+</div>
+
+<script>
+  const installer = document.querySelector('.installer')!;
+  const buttons = installer.querySelectorAll<HTMLButtonElement>('[aria-pressed]');
+  const platform = installer.querySelector('select')!;
+  const snippets = installer.querySelectorAll('pre');
+  const notes = installer.querySelectorAll<HTMLElement>('.hint');
+  function select(index: number) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    notes.forEach((note, i) => note.hidden = i !== index);
+    platform.hidden = index !== buttons.length - 1;
+    const snippet = index + (platform.hidden ? 0 : platform.selectedIndex);
+    snippets.forEach((pre, i) => pre.hidden = i !== snippet);
+    installer.querySelector('.copy-code span')!.textContent = 'Copy';
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  platform.addEventListener('change', () => select(buttons.length - 1));
+</script>
