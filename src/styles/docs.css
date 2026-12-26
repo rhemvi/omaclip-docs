@@ -7,6 +7,9 @@
   .chapters button { @apply hidden; }
   #chapters a { @apply block rounded-lg px-3 py-2 text-sm font-medium text-secondary hover:bg-tint hover:text-accent focus-visible:-outline-offset-2; }
   #chapters [aria-current] { @apply bg-highlight/70 font-semibold text-accent; }
+  #chapters .sections { @apply hidden; }
+  #chapters [aria-current] + .sections { @apply my-1 ml-3 block border-l border-line pl-1; }
+  #chapters .sections a { @apply py-1.5 text-[.82rem] font-normal; }
   .docs article { @apply min-w-0 text-[1rem] leading-7 text-secondary wrap-anywhere; }
   article :is(h1,h2,h3,strong,summary) { @apply text-ink; }
   article h1 { @apply mb-5 text-[clamp(2.1rem,4vw,3.35rem)] leading-[1.07] font-bold tracking-[-.055em]; }
@@ -16,8 +19,10 @@
   article p { @apply mb-4; }
   article a { @apply font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-current; }
   article ol { @apply list-decimal pl-6; }
+  article ul { @apply mb-5 list-disc pl-6; }
   article li { @apply my-2 pl-1 marker:font-semibold marker:text-accent; }
   article summary { @apply cursor-pointer font-semibold hover:text-accent; }
+  article details + details { @apply mt-3; }
   article details p { @apply mt-4; }
   article :not(pre) > code, kbd { @apply rounded-md bg-tint px-1.5 py-0.5 font-mono text-[.87em] text-code; }
   kbd { @apply whitespace-nowrap border border-b-2 border-line bg-surface text-ink; }

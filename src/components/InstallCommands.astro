@@ -2,9 +2,9 @@
 import CopyButton from './CopyButton.astro';
 
 const methods = [
-  { name: 'AUR', code: 'yay -S omaclip-bin', note: 'Recommended for Arch Linux and Omarchy.' },
-  { name: 'Script', code: 'curl -fsSL https://raw.githubusercontent.com/rhemvi/omaclip/master/install.sh | bash', note: 'Detects Linux or macOS and installs to /usr/local/bin.' },
-  { name: 'Manual', code: '', note: 'Install Linux dependencies first. On macOS, use Ventura or newer.' },
+  { name: 'AUR', code: 'yay -S omaclip-bin', note: 'Includes a launcher and icon for Arch Linux and Omarchy.' },
+  { name: 'Script', code: 'curl -fsSL https://raw.githubusercontent.com/rhemvi/omaclip/master/install.sh | bash', note: 'Uses sudo to install Omaclip in /usr/local/bin and any required Linux packages.' },
+  { name: 'Manual', code: '', note: 'Installs the binary only. Requires Linux dependencies or macOS 13 or later.' },
 ];
 const platforms = [
   ['Linux · x64', 'linux-amd64'], ['Linux · ARM64', 'linux-arm64'],

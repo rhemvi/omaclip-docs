@@ -4,35 +4,54 @@ import InstallCommands from '../components/InstallCommands.astro';
 import CopyButton from '../components/CopyButton.astro';
 import { Content as Examples, getHeadings as exampleHeadings } from '../../examples/README.md';
 import launcher from '../../examples/mesh/start.sh?raw';
+import { Content as History, getHeadings as historyHeadings } from '../history.md';
+import { Content as Sync, getHeadings as syncHeadings } from '../sync.md';
 import { Content, getHeadings } from '../guide.md';
 import '../styles/docs.css';
 
-const chapters = [
-  { slug: 'installation', text: 'Installation' },
-  ...[...exampleHeadings(), ...getHeadings()].filter(heading => heading.depth === 2),
+const headings = [
+  { depth: 2, slug: 'installation', text: 'Installation' },
+  ...exampleHeadings(), ...historyHeadings(), ...syncHeadings(), ...getHeadings(),
 ];
+const chapters = [];
+for (const heading of headings) {
+  if (heading.depth === 2) chapters.push({ ...heading, sections: [] as typeof headings });
+  if (heading.depth === 3) chapters.at(-1)!.sections.push(heading);
+}
 ---
 
-<Page title="Omaclip documentation — Installation, shortcuts and sync" description="Install Omaclip, recover a previous copy, connect two machines over a LAN or VPN, and configure shortcuts, themes, hooks and the system tray.">
+<Page title="Omaclip documentation — Installation, shortcuts and sync" description="Install Omaclip on Linux or macOS, recover a previous copy, pin your favorite clips and share text and images between trusted computers.">
   <div class="docs">
     <nav class="chapters" aria-label="Documentation">
       <a class="label" href="#top">Omaclip guide</a>
       <button aria-controls="chapters" aria-expanded="false">On this page <span></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
       <div id="chapters">
-        {chapters.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+        {chapters.map(({ slug, text, sections }) => (
+          <div>
+            <a href={`#${slug}`}>{text}</a>
+            <div class="sections">
+              {sections.map(section => <a href={`#${section.slug}`}>{section.text}</a>)}
+            </div>
+          </div>
+        ))}
       </div>
     </nav>
     <article>
       <h1>Omaclip documentation</h1>
-      <p class="lead">Keep a history of copied text and images on Linux and macOS. Use it on one computer or share recent entries directly between trusted machines.</p>
-      <p>Already installed? <a href="#run-the-examples">Try the examples</a> or jump to <a href="#keyboard-shortcuts">keyboard shortcuts</a>.</p>
+      <p class="lead">Find text and images you copied earlier, even after you’ve copied something else. Omaclip runs on Linux and macOS, with optional sync between computers you trust.</p>
+      <p>Already installed? <a href="#recover-a-previous-copy">Recover a previous copy</a>, <a href="#send-an-image-over-wi-fi">share a screenshot</a> or <a href="#keyboard-shortcuts">look up a shortcut</a>.</p>
       <h2 id="installation">Installation</h2>
-      <p>Choose <strong>AUR</strong> on Arch or Omarchy. On other Linux distributions or macOS 13 and later, use the <a href="https://github.com/rhemvi/omaclip/blob/master/install.sh">install script</a> with Bash, or download a binary under <strong>Manual</strong>.</p>
+      <p>On <strong>Arch Linux or Omarchy</strong>, use the AUR. You’ll also need <code>wl-clipboard</code> on Wayland or <code>xclip</code> on X11.</p>
+      <p>On <strong>other Linux distributions or macOS 13 and later</strong>, choose <strong>Script</strong>. Run the <a href="https://github.com/rhemvi/omaclip/blob/master/install.sh">installer</a> as your regular user.</p>
       <InstallCommands />
-      <p>The script uses <code>sudo</code> to install the binary and Linux dependencies. Manual Linux installs need GTK 3, WebKit2GTK 4.1 and either <code>wl-clipboard</code> (Wayland) or <code>xclip</code> (X11). macOS already includes WebKit.</p>
       <details>
-        <summary>Manual Linux dependencies by distribution</summary>
-        <p>These commands assume Wayland. On X11 replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
+        <summary>Install as a macOS app</summary>
+        <p>Download the <a href="https://github.com/rhemvi/omaclip/releases/latest/download/omaclip-darwin-arm64.zip">Apple silicon ZIP</a> or <a href="https://github.com/rhemvi/omaclip/releases/latest/download/omaclip-darwin-amd64.zip">Intel ZIP</a>. Unzip it and move <code>omaclip.app</code> to Applications. Opening the app from Finder starts <a href="#set-a-passphrase">sync setup</a>. For the terminal commands below, use the script or manual install instead.</p>
+      </details>
+      <details>
+        <summary>Install the binary manually</summary>
+        <p>Choose <strong>Manual</strong> above. Check <code>uname -m</code> if you’re unsure which binary to use. For <code>x86_64</code>, choose x64 or Intel. For <code>aarch64</code> or <code>arm64</code>, choose ARM64 or Apple silicon.</p>
+        <p>On Linux, install the dependencies first. These commands assume Wayland. On X11, replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
         <pre><code>{`# Debian / Ubuntu
 sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 wl-clipboard
 
@@ -45,14 +64,23 @@ sudo dnf install gtk3 webkit2gtk4.1 wl-clipboard
 # openSUSE
 sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
       </details>
-      <h3>First launch</h3>
-      <p>Check the install with <code>omaclip --version</code>. Run <code>omaclip</code> and choose a <a href="#set-a-passphrase">shared passphrase</a> to enable sync. For a single computer, run <code>omaclip --remote-clipboards-disable</code> instead. This skips passphrase setup and keeps networking off.</p>
-      <Examples />
-      <p>Save this as <code>start.sh</code> or <a download="start.sh" href={`data:text/plain;charset=utf-8,${encodeURIComponent(launcher)}`}>download the launcher</a> on each machine.</p>
-      <div class="example">
-        <div class="bar">examples/mesh/start.sh <CopyButton /></div>
-        <pre><code>{launcher.trimEnd()}</code></pre>
+      <details id="updating">
+        <summary>Update Omaclip</summary>
+        <p>Quit Omaclip, then update the AUR package, rerun your install command or replace the macOS app. Your saved passphrase stays in place.</p>
+      </details>
+      <div id="first-launch">
+        <Examples />
       </div>
+      <p><a download="start.sh" href={`data:text/plain;charset=utf-8,${encodeURIComponent(launcher)}`}>Download start.sh</a> on each computer, or <a href="#manual-peers">configure peers by hand</a>.</p>
+      <details>
+        <summary>View the VPN launcher</summary>
+        <div class="example">
+          <div class="bar">examples/mesh/start.sh <CopyButton /></div>
+          <pre><code>{launcher.trimEnd()}</code></pre>
+        </div>
+      </details>
+      <History />
+      <Sync />
       <Content />
       <a class="text-link" href="#top">Back to top ↑</a>
     </article>
@@ -61,7 +89,7 @@ sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
 
 <script>
   const menu = document.querySelector<HTMLButtonElement>('.chapters button')!;
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('#chapters a')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#chapters > div > a')];
   const headings = links.map(link => document.getElementById(link.hash.slice(1))!);
   const current = menu.querySelector('span')!;
   let active: HTMLAnchorElement | undefined;
@@ -79,7 +107,9 @@ sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
   window.addEventListener('scroll', updateChapter, { passive: true });
   window.addEventListener('resize', updateChapter);
   menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
-  for (const link of links) link.addEventListener('click', () => menu.setAttribute('aria-expanded', 'false'));
+  document.getElementById('chapters')!.addEventListener('click', event => {
+    if ((event.target as Element).closest('a')) menu.setAttribute('aria-expanded', 'false');
+  });
   menu.parentElement!.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
       menu.setAttribute('aria-expanded', 'false');
