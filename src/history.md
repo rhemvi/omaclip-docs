@@ -21,7 +21,7 @@ Right-click a row or click its chevron to see the full text or a larger image. Y
 
 **Clipboard** shows your newest copies first, below any pins. Copying the same thing twice in a row creates one entry. Choosing an older clip puts it back on the system clipboard without rearranging your history.
 
-**Quitting clears history and pins.** Both live in memory. To keep them when you close the window, use the [system tray](#system-tray). Quitting doesn’t clear the system clipboard.
+History and pins stay in memory until you quit. Use the [system tray](#system-tray) to keep them available with the window closed.
 
 ### Keep frequently used entries at the top
 

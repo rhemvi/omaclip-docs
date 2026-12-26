@@ -2,8 +2,6 @@
 import Page from '../layouts/Page.astro';
 import InstallCommands from '../components/InstallCommands.astro';
 import CopyButton from '../components/CopyButton.astro';
-import { Content as Examples, getHeadings as exampleHeadings } from '../../examples/README.md';
-import launcher from '../../examples/mesh/start.sh?raw';
 import { Content as History, getHeadings as historyHeadings } from '../history.md';
 import { Content as Sync, getHeadings as syncHeadings } from '../sync.md';
 import { Content, getHeadings } from '../guide.md';
@@ -11,7 +9,8 @@ import '../styles/docs.css';
 
 const headings = [
   { depth: 2, slug: 'installation', text: 'Installation' },
-  ...exampleHeadings(), ...historyHeadings(), ...syncHeadings(), ...getHeadings(),
+  { depth: 3, slug: 'first-launch', text: 'First launch' },
+  ...historyHeadings(), ...syncHeadings(), ...getHeadings(),
 ];
 const chapters = [];
 for (const heading of headings) {
@@ -38,8 +37,8 @@ for (const heading of headings) {
     </nav>
     <article>
       <h1>Omaclip documentation</h1>
-      <p class="lead">Find text and images you copied earlier, even after you’ve copied something else. Omaclip runs on Linux and macOS, with optional sync between computers you trust.</p>
-      <p>Already installed? <a href="#recover-a-previous-copy">Recover a previous copy</a>, <a href="#send-an-image-over-wi-fi">share a screenshot</a> or <a href="#keyboard-shortcuts">look up a shortcut</a>.</p>
+      <p class="lead">Omaclip keeps a history of the text and images you copy on Linux and macOS. Pin the clips you use often or sync recent copies between computers.</p>
+      <p><a href={`${import.meta.env.BASE_URL}#demo`}>Watch the 37-second demo</a> or jump to <a href="#keyboard-shortcuts">keyboard shortcuts</a> and <a href="#sync-and-privacy">sync</a>.</p>
       <h2 id="installation">Installation</h2>
       <p>On <strong>Arch Linux or Omarchy</strong>, use the AUR. You’ll also need <code>wl-clipboard</code> on Wayland or <code>xclip</code> on X11.</p>
       <p>On <strong>other Linux distributions or macOS 13 and later</strong>, choose <strong>Script</strong>. Run the <a href="https://github.com/rhemvi/omaclip/blob/master/install.sh">installer</a> as your regular user.</p>
@@ -68,17 +67,11 @@ sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
         <summary>Update Omaclip</summary>
         <p>Quit Omaclip, then update the AUR package, rerun your install command or replace the macOS app. Your saved passphrase stays in place.</p>
       </details>
-      <div id="first-launch">
-        <Examples />
-      </div>
-      <p><a download="start.sh" href={`data:text/plain;charset=utf-8,${encodeURIComponent(launcher)}`}>Download start.sh</a> on each computer, or <a href="#manual-peers">configure peers by hand</a>.</p>
-      <details>
-        <summary>View the VPN launcher</summary>
-        <div class="example">
-          <div class="bar">examples/mesh/start.sh <CopyButton /></div>
-          <pre><code>{launcher.trimEnd()}</code></pre>
-        </div>
-      </details>
+      <h3 id="first-launch">First launch</h3>
+      <p>For local history only, use this command each time you start Omaclip:</p>
+      <pre><code>omaclip --remote-clipboards-disable</code></pre>
+      <p>To sync across computers, open Omaclip from the launcher or run <code>omaclip</code>. Use the <a href="#set-a-passphrase">same passphrase</a> on each computer.</p>
+      <p>Copy text or an image in any app. To use it again, click its row in <strong>Clipboard</strong>, switch back to your app and paste.</p>
       <History />
       <Sync />
       <Content />

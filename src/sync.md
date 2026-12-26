@@ -1,54 +1,55 @@
 ## Sync and privacy
 
-Copy a link on your laptop and it appears in **Remote Clipboard** on your desktop. It won’t replace what you were about to paste. **You choose when to put a remote clip on your clipboard.**
-
-Omaclip connects directly to your other computers over HTTPS. There’s no cloud account. Use sync only on networks and computers you trust.
+Open **Remote Clipboard** with <kbd>]</kbd> to see recent clips grouped by computer. Click a clip to copy it, then paste as usual. Press <kbd>[</kbd> to return to your own history.
 
 ### Set a passphrase
 
-Launch `omaclip` on each computer. Type the same strong, unique passphrase and choose **Continue**. Use 8–128 characters, with spaces only between words. The total must fit in 128 UTF-8 bytes, so some characters count for more than one byte.
+On each computer, open Omaclip, enter the same passphrase and choose **Continue**. Omaclip starts recording clips during setup, so type the passphrase rather than copying it.
 
-**Type the passphrase rather than pasting it.** Omaclip monitors the clipboard during setup. It saves the passphrase in plain text in `~/.config/omaclip/config.json`. Keep that file and its backups private.
+Use 8–128 characters, with spaces only between words, up to 128 UTF-8 bytes. Omaclip saves the passphrase in plain text in `~/.config/omaclip/config.json`.
 
 ### Choose what to share
 
-Each computer automatically shares its **five newest text and image clips** by default, including anything sensitive. Pinning a clip doesn’t make it private.
+By default, **Remote Clipboard** lists the five most recent clips from each computer. Pins only affect your local view.
 
-To show only your laptop’s latest clip on other computers, run this on the laptop:
+To list only your laptop’s latest clip, run this on the laptop:
 
 ```sh
 omaclip --remote-clipboards-max-history=1
 ```
 
-**The limit controls the list, not access to clips.** Even if you set it to `0`, a computer with the passphrase and a clip’s ID can still fetch that clip while it’s in your history.
-
-For a private session, quit Omaclip and run `omaclip --remote-clipboards-disable`. This stops discovery, incoming connections and downloads. It doesn’t erase copies that other computers already have.
+The limit controls which clips appear in the list. Even with an empty list (`0`), a computer with the passphrase can fetch a clip by ID while it’s in your history. To turn sync off entirely, use `omaclip --remote-clipboards-disable`.
 
 ### Change or recover a passphrase
 
-If you lose a computer or no longer trust it, change the passphrase on **every remaining computer**:
+To look up your passphrase, open `~/.config/omaclip/config.json` or the file you specified with `--config-path`.
 
-1. Quit Omaclip. If it’s in the tray, choose **Quit Omaclip**.
-2. Move `~/.config/omaclip/config.json` to a private backup location. If you set `--config-path`, move that file instead.
-3. Restart Omaclip and type the new passphrase on each computer.
-
-If setup appears unexpectedly, check the file path on the setup screen before saving. Omaclip may have been unable to read the file, and saving can overwrite it.
+To change it, quit Omaclip on each computer you want to keep in sync. Move the file aside, restart Omaclip and enter the new passphrase on each one.
 
 ## Network setup
 
-### Wi-Fi and Ethernet
+Computers on the same local network find each other automatically and share clips directly over HTTPS. [Can’t see another computer?](#a-computer-is-missing)
 
-On the same local network, computers normally find each other automatically using multicast DNS (mDNS). Omaclip advertises its name, IPv4 address, port, protocol version and a short fingerprint of the passphrase. Clipboard contents travel separately over HTTPS.
+<details>
+<summary>Choose a Wi-Fi or Ethernet interface</summary>
+<div id="wi-fi-and-ethernet">
 
-If you have both Wi-Fi and Ethernet, or your LAN uses `172.16.0.0/12` (skipped by default), choose the interface explicitly. Find its name with `ip -4 addr` on Linux or `ifconfig` on macOS, then replace `wlan0`:
+Omaclip uses multicast DNS (mDNS) to advertise its name, IPv4 address, port, protocol version and a short fingerprint of the passphrase.
+
+To choose between Wi-Fi and Ethernet or use a network in the `172.16.0.0/12` range (skipped by default), specify the discovery interface. Find its name with `ip -4 addr` on Linux or `ifconfig` on macOS, then replace `wlan0`:
 
 ```sh
 omaclip --peers-mdns-interface=wlan0
 ```
 
-### Manual peers
+</div>
+</details>
 
-If a VPN or router blocks discovery, [connect two computers by address](#connect-two-machines-over-a-vpn). To fetch from more than one computer, give each a fixed sync port and list their addresses on the receiving computer:
+<details>
+<summary>Connect over a VPN with manual peers</summary>
+<div id="manual-peers">
+
+If your VPN or router blocks automatic discovery, connect by IPv4 address instead. Give each computer a fixed port and list the computers you want to fetch from:
 
 ```sh
 omaclip --sync-server-port=36742 \
@@ -57,13 +58,19 @@ omaclip --sync-server-port=36742 \
 
 Here, the receiver listens on `36742` and fetches from `desk` on `36742` and `laptop` on `36743`. Use numeric IPv4 addresses. Names are optional. Quote the list so the shell passes the semicolons to Omaclip.
 
-With a manual list, Omaclip stops advertising and looking for computers over mDNS. The list tells this computer **where to fetch clips**, not who can connect to it. For two-way sync, add this computer’s address and port to the other computers’ lists too.
+A manual list replaces automatic discovery. For two-way sync, add this computer’s address and port to the other computers’ lists too.
 
-### Firewall rules
+</div>
+</details>
 
-Omaclip listens on **all IPv4 interfaces**, even when you pick a discovery interface or list peers manually. Restrict incoming connections to trusted computers with your firewall.
+<details>
+<summary>Set up firewall rules</summary>
+<div id="firewall-rules">
+
+Omaclip listens on all IPv4 interfaces. Use your firewall to choose which computers can connect.
 
 - **Sync:** Set a fixed port with `--sync-server-port=36742` and allow incoming TCP on that port from your peers. Otherwise the port can change at each launch.
 - **Automatic discovery only:** Also allow IPv4 mDNS queries to `224.0.0.251` on UDP port `5353` and replies from UDP port `5353` to local ephemeral ports.
 
-If a computer still doesn’t appear, [check where the connection stops](#a-computer-is-missing).
+</div>
+</details>

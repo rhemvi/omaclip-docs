@@ -48,11 +48,11 @@ Omaclip runs the hook as your user through `sh -c`. For longer commands, use a s
 omaclip --copy-hook='sh "$HOME/.local/bin/after-copy.sh"'
 ```
 
-The hook gets no clip argument. It can read the system clipboard, but another selection may replace the contents before the script reads them. Treat clipboard contents as data, never as shell commands. Keep secrets out of the hook command itself: it appears in the startup log.
+Omaclip logs the command at startup and runs it in the background after each selection. Your script can read the current clipboard contents as data. Omaclip doesn’t pass the clip as a command argument.
 
 ### Paste into the previous window
 
-On Hyprland, the [Omarchy Omaclip plugin](https://github.com/rhemvi/omarchy-omaclip) can return focus to the previous window and paste your selection. Try it in an empty editor first. The paste goes to whichever window has focus.
+On Hyprland, the [Omarchy Omaclip plugin](https://github.com/rhemvi/omarchy-omaclip) can switch back to your previous window and paste the clip for you.
 
 ## Configuration
 
@@ -113,15 +113,13 @@ Start Omaclip on both computers with your usual options plus `--debug`. Check th
 - **Discovered but still missing:** If `mdns peer discovered` is followed by `failed to fetch peer clipboard`, check the sender’s port and [firewall](#firewall-rules). For certificate errors, check both clocks and restart Omaclip after connecting a VPN or changing addresses.
 - **Only one direction works:** Check the address and port on the receiving computer’s peer list. The sender must allow incoming TCP from the receiver.
 
-**No content yet** means the computer connected but shared an empty list. Copy a harmless line of text there and check its [sharing limit](#choose-what-to-share).
+**No content yet** means the computer connected but returned an empty list. Copy a line of text there and check its [list size](#choose-what-to-share).
 
 **Missing older clips?** After reconnecting, Omaclip fetches the current list, not every copy it missed. If you copied ten items while your laptop was asleep, it gets the latest five by default.
 
 ### Report a problem
 
-In a [GitHub issue](https://github.com/rhemvi/omaclip/issues), include `omaclip --version` output, your OS and desktop, and steps to reproduce the problem with non-sensitive text or images. For sync issues, include both versions and how the computers connect.
-
-Remove private paths, hostnames, addresses and hook commands from logs. **Never attach your passphrase file.**
+Open a [GitHub issue](https://github.com/rhemvi/omaclip/issues) with the output of `omaclip --version`, your OS and desktop, and steps to reproduce the problem using sample text or images. For sync issues, include both versions and how the computers connect.
 
 ## Build from source
 

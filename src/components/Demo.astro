@@ -1,5 +1,11 @@
 ---
 const base = import.meta.env.BASE_URL;
+const chapters = [
+  { start: 0, label: 'Preview an image' },
+  { start: 10, label: 'Switch themes' },
+  { start: 17, label: 'Copy and paste' },
+  { start: 25, label: 'Remote clipboard' },
+];
 ---
 
 <section id="demo" class="relative isolate overflow-hidden rounded-[26px] border border-violet-300/50 bg-violet-200 p-[4.3%] shadow-[0_20px_60px_-34px_#513aa377] max-sm:rounded-2xl" aria-label="Omaclip video demo">
@@ -13,24 +19,49 @@ const base = import.meta.env.BASE_URL;
       Watch demo <span class="border-l border-line pl-3 font-mono text-xs font-medium text-secondary max-sm:pl-2">0:37</span>
     </button>
   </div>
+  <div hidden role="group" aria-label="Jump to a scene" class="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+    {chapters.map(({ start, label }) => (
+      <button type="button" data-start={start} class="flex flex-col items-center justify-center gap-1 rounded-xl bg-surface/85 px-2 py-3 text-xs font-medium text-ink hover:bg-surface aria-[current=time]:bg-primary aria-[current=time]:text-white sm:text-sm lg:flex-row lg:gap-3">
+        <span class="font-mono text-xs opacity-80">0:{String(start).padStart(2, '0')}</span>
+        {label}
+      </button>
+    ))}
+  </div>
 </section>
 
 <script>
-  const demo = document.querySelector('video')!;
+  const demo = document.querySelector<HTMLVideoElement>('#demo video')!;
   const play = document.querySelector<HTMLButtonElement>('#demo button')!;
+  const scenes = document.querySelector<HTMLElement>('#demo [role="group"]')!;
+  const buttons = [...scenes.querySelectorAll('button')];
+  scenes.hidden = false;
   demo.controls = false;
   play.hidden = false;
   demo.classList.add('cursor-pointer');
-  function start() {
-    demo.removeEventListener('click', start);
-    play.hidden = true;
-    demo.controls = true;
-    demo.classList.remove('cursor-pointer');
-    demo.focus();
+  function start(event: Event) {
+    if (!demo.controls) {
+      demo.removeEventListener('click', start);
+      play.hidden = true;
+      demo.controls = true;
+      demo.classList.remove('cursor-pointer');
+    }
+    const target = event.currentTarget as HTMLElement;
+    if (target.dataset.start !== undefined) demo.currentTime = Number(target.dataset.start);
+    else demo.focus();
     demo.play().catch(() => {
       if (demo.error) window.location.assign(demo.src);
     });
   }
   play.addEventListener('click', start);
   demo.addEventListener('click', start);
+  for (const button of buttons) button.addEventListener('click', start);
+
+  let active: HTMLButtonElement | undefined;
+  demo.addEventListener('timeupdate', () => {
+    const current = buttons.findLast(button => demo.currentTime >= Number(button.dataset.start));
+    if (active === current) return;
+    active?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current', 'time');
+    active = current;
+  });
 </script>
