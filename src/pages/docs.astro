@@ -20,6 +20,7 @@ for (const heading of headings) {
 ---
 
 <Page title="Omaclip documentation — Installation, shortcuts and sync" description="Install Omaclip on Linux or macOS, recover a previous copy, pin your favorite clips and share text and images between trusted computers.">
+  <template id="command-copy"><CopyButton /></template>
   <div class="docs">
     <nav class="chapters" aria-label="Documentation">
       <a class="label" href="#top">Omaclip guide</a>
@@ -51,17 +52,14 @@ for (const heading of headings) {
         <summary>Install the binary manually</summary>
         <p>Choose <strong>Manual</strong> above. Check <code>uname -m</code> if you’re unsure which binary to use. For <code>x86_64</code>, choose x64 or Intel. For <code>aarch64</code> or <code>arm64</code>, choose ARM64 or Apple silicon.</p>
         <p>On Linux, install the dependencies first. These commands assume Wayland. On X11, replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
-        <pre><code>{`# Debian / Ubuntu
-sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 wl-clipboard
-
-# Arch / Omarchy
-sudo pacman -S --needed gtk3 webkit2gtk-4.1 wl-clipboard
-
-# Fedora / RHEL
-sudo dnf install gtk3 webkit2gtk4.1 wl-clipboard
-
-# openSUSE
-sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
+        <strong>Debian / Ubuntu</strong>
+        <pre><code>sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 wl-clipboard</code></pre>
+        <strong>Arch / Omarchy</strong>
+        <pre><code>sudo pacman -S --needed gtk3 webkit2gtk-4.1 wl-clipboard</code></pre>
+        <strong>Fedora / RHEL</strong>
+        <pre><code>sudo dnf install gtk3 webkit2gtk4.1 wl-clipboard</code></pre>
+        <strong>openSUSE</strong>
+        <pre><code>sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard</code></pre>
       </details>
       <details id="updating">
         <summary>Update Omaclip</summary>
@@ -81,6 +79,48 @@ sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
 </Page>
 
 <script>
+  const template = document.querySelector<HTMLTemplateElement>('#command-copy')!.content.firstElementChild!;
+  function copyButton(text: string) {
+    const button = template.cloneNode(true) as HTMLButtonElement;
+    button.title = text;
+    button.setAttribute('aria-label', text);
+    return button;
+  }
+
+  for (const pre of document.querySelectorAll('article pre:not(.example pre)')) {
+    const block = document.createElement('div');
+    block.className = 'command-block';
+    pre.before(block);
+    block.append(pre);
+    const lines = pre.querySelectorAll('.line');
+    // Keep shell continuations together; offer individual copies for command sequences.
+    if (lines.length > 1 && !/\\\n|&&\s*\n/.test(pre.textContent)) {
+      const all = copyButton('Copy all commands');
+      all.dataset.label = 'Copy all';
+      all.querySelector('span')!.textContent = 'Copy all';
+      block.prepend(all);
+      const actions = document.createElement('div');
+      actions.className = 'line-actions';
+      lines.forEach((line, index) => {
+        const button = copyButton(`Copy ${line.textContent}`);
+        button.dataset.line = String(index);
+        actions.append(button);
+      });
+      block.append(actions);
+    } else {
+      block.append(copyButton('Copy command'));
+    }
+  }
+
+  const command = /^(?:omaclip|uname|command|ip|ifconfig)(?:\s|$)|^--[a-z]/;
+  for (const code of document.querySelectorAll('article :not(pre) > code')) {
+    if (!command.test(code.textContent)) continue;
+    const inline = document.createElement('span');
+    inline.className = 'inline-command';
+    code.before(inline);
+    inline.append(code, copyButton(`Copy ${code.textContent}`));
+  }
+
   const menu = document.querySelector<HTMLButtonElement>('.chapters button')!;
   const links = [...document.querySelectorAll<HTMLAnchorElement>('#chapters > div > a')];
   const headings = links.map(link => document.getElementById(link.hash.slice(1))!);
@@ -95,6 +135,13 @@ sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard`}</code></pre>
     active = link;
     active?.setAttribute('aria-current', 'location');
     current.textContent = active?.textContent ?? '';
+    if (active && !menu.offsetHeight) {
+      const nav = menu.parentElement!;
+      const top = active.offsetTop;
+      if (top < nav.scrollTop || top + active.offsetHeight > nav.scrollTop + nav.clientHeight) {
+        nav.scrollTop = top - nav.clientHeight / 3;
+      }
+    }
   }
   updateChapter();
   window.addEventListener('scroll', updateChapter, { passive: true });

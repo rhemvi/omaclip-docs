@@ -1,0 +1,160 @@
+---
+const outbound = 'M153 284 C72 48 294 -15 502 193';
+const inbound = 'M532 215 C725 459 450 566 193 291';
+---
+
+<div class="flight pointer-events-none relative -z-10 mx-auto mt-5 w-full max-w-[500px] md:absolute md:top-1/2 md:-right-[4%] md:mt-0 md:w-[52%] md:max-w-none md:-translate-y-1/2">
+  <div class="absolute -inset-x-[31%] -inset-y-[24%] -z-10 bg-[radial-gradient(ellipse,#d8d0ff_0%,#ebe6ff99_44%,transparent_69%)] dark:bg-[radial-gradient(ellipse,#4a3096_0%,#33206377_43%,transparent_70%)]"></div>
+  <div class="absolute -inset-[12%] -z-10 bg-[radial-gradient(#9a81e077_1px,transparent_1px)] bg-size-[19px_19px] mask-radial-from-25% mask-radial-to-72%"></div>
+  <svg viewBox="0 0 660 520" class="w-full overflow-visible" role="img" aria-label="Two carrier pigeons fly between a laptop and a desktop, one carrying a message and the other a photo." fill="none">
+    <defs>
+      <linearGradient id="metal" x2=".4" y2="1">
+        <stop stop-color="#fff"/><stop offset=".33" stop-color="#eae6ff"/><stop offset="1" stop-color="#b6a8f4"/>
+      </linearGradient>
+      <linearGradient id="rim">
+        <stop stop-color="#6954c0"/><stop offset=".31" stop-color="#b5a3ff"/><stop offset=".38" stop-color="#fff"/><stop offset=".4" stop-color="#dbd4ff"/><stop offset="1" stop-color="#7862cb"/>
+      </linearGradient>
+      <linearGradient id="sky" x2=".15" y2="1">
+        <stop stop-color="#3828af"/><stop offset=".55" stop-color="#9258ff"/><stop offset="1" stop-color="#ffb5c7"/>
+      </linearGradient>
+      <linearGradient id="dusk" x2=".85" y2=".5">
+        <stop stop-color="#3921a2"/><stop offset="1" stop-color="#8448fd"/>
+      </linearGradient>
+      <linearGradient id="plumage" x2=".25" y2="1">
+        <stop stop-color="#fff"/><stop offset=".48" stop-color="#f6f5ff"/><stop offset="1" stop-color="#b4a0fa"/>
+      </linearGradient>
+      <radialGradient id="shade">
+        <stop stop-color="#4520ad" stop-opacity=".44"/><stop offset="1" stop-color="#653de8" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="keys" width="19" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="13" rx="3" fill="#54458e"/><rect width="16" height="10" rx="3" fill="#7868bc"/>
+      </pattern>
+      <clipPath id="glass"><rect width="236" height="146" rx="8"/></clipPath>
+      <g id="wallpaper" clip-path="url(#glass)">
+        <rect width="236" height="146" fill="url(#sky)"/>
+        <circle cx="177" cy="69" r="34" fill="#ffe4b9"/>
+        <path d="M0 64q56-14 120 22t118-25v87H0" fill="#cc9bff"/>
+        <path d="M0 48c84 8 129 107 238 31v69H0" fill="url(#dusk)"/>
+        <path d="M0 132c84 2 123-63 238-15v31H0" fill="#392399"/>
+        <path d="M0 0h143L60 146H0Z" fill="#fff" opacity=".08"/>
+      </g>
+      <g id="screen">
+        <rect x="-9" y="-11" width="256" height="169" rx="16" fill="#231b4f" stroke="#e9e5ff" stroke-width="3"/>
+        <use href="#wallpaper"/>
+        <circle cx="118" cy="-5.5" r="2" fill="#635985"/>
+      </g>
+      <path id="glint" d="M0-18Q2-2 17 0Q2 2 0 18Q-2 2-17 0Q-2-2 0-18" fill="currentColor"/>
+      <g id="bird" stroke-linejoin="round">
+        <path d="M-30-3Q-41-17-31-45Q-28-51-25-46L-4-20 1 4M-23 5l-33-10 5 13-7 6q14 6 36 3" fill="#9784eb" stroke="#6e53c9" stroke-width="2"/>
+        <path d="M-39 6Q-26 0-13-4 0-8 8-24C18-48 53-36 46-13 43-4 38-5 36 2 29 32-19 34-39 6Z" fill="url(#plumage)" stroke="#7255ce" stroke-width="2.5"/>
+        <path d="M3-14Q9-19 11-27Q16-9 40-7L35 2Q16 4 3-14" fill="#64d8d2"/>
+        <path d="M44-21l14 7-14 3Z" fill="#ffb34e" stroke="#c3713f" stroke-width="1.5"/>
+        <circle cx="33" cy="-21" r="5" fill="#2b1f54"/><circle cx="34" cy="-23" r="1.6" fill="white"/>
+        <ellipse cx="28" cy="-12" rx="5" ry="2.8" fill="#f49bbc"/>
+        <path class="wing" d="M6 3Q-13 21-40-8L-35-9Q-53-20-52-28L-44-27Q-56-43-50-47C-22-40 7-31 6 3Z" fill="url(#plumage)" stroke="#7357d0" stroke-width="2.5"/>
+        <path d="M-2 23l-3 6m15-7-2 6" stroke="#e29a42" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </defs>
+
+    <g stroke="currentColor" class="text-accent" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 10" opacity=".7">
+      <path d={outbound}/><path d={inbound}/>
+    </g>
+    <g class="text-accent">
+      <use href="#glint" transform="translate(73 165)"/><use href="#glint" transform="translate(108 134) scale(.5)"/>
+      <use href="#glint" transform="translate(575 82) scale(.85)"/><use href="#glint" transform="translate(602 98) scale(.4)"/>
+      <use href="#glint" transform="translate(625 438) scale(.7)"/><use href="#glint" transform="translate(344 325) scale(.55)"/>
+    </g>
+
+    <!-- Desktop, stand and the incoming clip. -->
+    <ellipse cx="489" cy="336" rx="175" ry="51" transform="rotate(12 489 336)" fill="url(#shade)"/>
+    <g transform="matrix(1 .23 0 1 371 89)">
+      <path d="M57 203l110 1 8 6-29 17H31v-9Z" fill="url(#rim)"/>
+      <path d="M91 139h60v48q0 12 22 17l-26 15H31l35-19q25-4 25-18Z" fill="url(#metal)"/>
+      <path d="M100 155h47v31q0 15 21 18h-48q-20-3-20-17Z" fill="#8571cd"/>
+      <rect x="-5" y="-16" width="261" height="178" rx="17" fill="url(#rim)"/>
+      <rect x="-10" y="-9" width="258" height="177" rx="15" fill="url(#metal)"/>
+      <use href="#screen"/>
+      <g transform="translate(23 39)">
+        <rect y="6" width="190" height="64" rx="14" fill="#241256" opacity=".35"/>
+        <rect width="190" height="64" rx="14" fill="#fff"/>
+        <image href={`${import.meta.env.BASE_URL}mark.svg`} x="11" y="12" width="39" height="41"/>
+        <path d="M62 22h76M62 35h53M62 46h29" stroke="#a698dc" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="163" cy="32" r="14" fill="#16b396"/>
+        <path d="m156 32 5 5 9-10" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- Laptop, with a matching clipboard history on screen. -->
+    <ellipse cx="187" cy="432" rx="194" ry="60" transform="rotate(-10 187 432)" fill="url(#shade)"/>
+    <g transform="matrix(1 -.22 .09 1 32 250)">
+      <rect x="-16" y="-15" width="260" height="175" rx="17" fill="url(#rim)"/>
+      <use href="#screen"/>
+      <rect x="23" y="16" width="190" height="116" rx="12" fill="#211942" opacity=".94"/>
+      <g fill="#a190fa"><circle cx="37" cy="28" r="3"/><circle cx="47" cy="28" r="3"/><circle cx="57" cy="28" r="3"/></g>
+      <rect x="32" y="39" width="172" height="27" rx="6" fill="#8053fa"/>
+      <path d="M67 52h90m-90 27h63m-63 28h108" stroke="#e0dcff" stroke-width="6" stroke-linecap="round"/>
+      <g stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+        <path d="M43 48v-2h12v2m-6-2v13m-3 0h6M46 102l-5 5 5 5m6-10 5 5-5 5"/>
+        <rect x="41" y="73" width="16" height="13" rx="2" stroke="#63e6d9"/><path d="m42 84 5-5 4 3 2-2 3 3" stroke="#63e6d9"/>
+      </g>
+      <path d="m172 55 9 23 3-9 10-4Z" stroke="#29195c" stroke-width="2" fill="white"/>
+      <path d="M-12 155v9l78 81q5 5 14 5h228q12 0 12-15l-79-80Z" fill="url(#rim)"/>
+      <path d="M-12 155h256l76 80q1 4-9 5H78q-7 0-12-5Z" fill="url(#metal)" stroke="#edeaff" stroke-width="2"/>
+      <g transform="matrix(1 0 .58 .64 12 162)">
+        <rect width="207" height="77" rx="3" fill="url(#keys)"/>
+        <rect x="57" y="64" width="92" height="12" rx="3" fill="#7161b9"/>
+        <rect x="68" y="86" width="71" height="27" rx="4" fill="#cfc6fb" stroke="#ac9feb" stroke-width="2"/>
+      </g>
+    </g>
+
+    <g class="courier" style={`offset-path: path('${outbound}')`}>
+      <use href="#bird"/>
+      <rect x="-23" y="27" width="52" height="35" rx="6" fill="#7850f7" stroke="#fff" stroke-width="3"/>
+      <path d="m-21 31 21 16q3 2 6 0l21-16" stroke="#fff" stroke-width="3"/>
+    </g>
+    <g class="courier return" style={`offset-path: path('${inbound}')`}>
+      <use href="#bird" transform="scale(-1 1)"/>
+      <rect x="-28" y="26" width="51" height="37" rx="6" fill="#79e2ec" stroke="#fff" stroke-width="4"/>
+      <circle cx="11" cy="37" r="5" fill="#fff3a8"/>
+      <path d="M-26 56-10 38 2 50l6-5 13 10v4h-47Z" fill="#4c3baf"/>
+    </g>
+  </svg>
+  <button type="button" aria-label="Pause animation" class="pointer-events-auto absolute right-0 bottom-0 grid size-9 place-items-center rounded-full text-secondary/75 hover:bg-highlight hover:text-accent motion-reduce:hidden">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play" d="M3 1v14l11-7z"/>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .courier {
+    offset-rotate: 0deg;
+    offset-distance: 50%;
+    filter: drop-shadow(0 6px 6px #37217c38);
+  }
+  .play, .paused .pause { display: none; }
+  .paused .play { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .courier { animation: deliver 6s linear -2.35s infinite; }
+    .return { animation-delay: -3.8s; }
+    .wing { animation: flap .55s ease-in-out infinite alternate; }
+    .paused :is(.courier, .wing), .flight:not(.in-view) :is(.courier, .wing) { animation-play-state: paused; }
+  }
+  @keyframes deliver {
+    0% { offset-distance: 0%; opacity: 0; transform: scale(.25); animation-timing-function: cubic-bezier(.3, .24, .52, .87); }
+    14% { opacity: 1; transform: scale(.85); }
+    50% { offset-distance: 50%; transform: scale(1.08); animation-timing-function: cubic-bezier(.48, .13, .7, .76); }
+    86% { opacity: 1; transform: scale(.85); }
+    100% { offset-distance: 100%; opacity: 0; transform: scale(.25); }
+  }
+  @keyframes flap { to { transform: rotate(-42deg) scaleY(.5); } }
+</style>
+
+<script>
+  const scene = document.querySelector('.flight')!;
+  const toggle = scene.querySelector('button')!;
+  toggle.addEventListener('click', () => {
+    const paused = scene.classList.toggle('paused');
+    toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+  });
+</script>

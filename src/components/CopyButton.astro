@@ -4,21 +4,27 @@
 </button>
 
 <script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-code')) {
-    const example = button.closest('.example')!;
+  const timers = new WeakMap<HTMLButtonElement, number>();
+  document.addEventListener('click', async event => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('.copy-code');
+    if (!button) return;
+    const container = button.closest('.example, .command-block, .inline-command')!;
+    const code = button.dataset.line
+      ? container.querySelectorAll('.line')[Number(button.dataset.line)]
+      : container.querySelector('pre:not([hidden]), .inline-command > code')!;
     const label = button.querySelector('span')!;
-    let timer: number;
-    button.addEventListener('click', async () => {
-      const code = example.querySelector('pre:not([hidden])')!;
-      try {
-        await navigator.clipboard.writeText(code.textContent!);
-        label.textContent = 'Copied';
-      } catch {
-        window.getSelection()?.selectAllChildren(code);
-        label.textContent = 'Selected';
-      }
-      clearTimeout(timer);
-      timer = window.setTimeout(() => label.textContent = 'Copy', 1800);
-    });
-  }
+    try {
+      await navigator.clipboard.writeText(code.textContent!);
+      label.textContent = 'Copied';
+    } catch {
+      window.getSelection()?.selectAllChildren(code);
+      label.textContent = 'Selected';
+    }
+    button.dataset.feedback = label.textContent;
+    clearTimeout(timers.get(button));
+    timers.set(button, window.setTimeout(() => {
+      label.textContent = button.dataset.label ?? 'Copy';
+      delete button.dataset.feedback;
+    }, 1800));
+  });
 </script>

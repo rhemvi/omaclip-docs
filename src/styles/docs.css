@@ -28,11 +28,29 @@
   article details p { @apply mt-4; }
   article :not(pre) > code, kbd { @apply rounded-md bg-tint px-1.5 py-0.5 font-mono text-[.87em] text-code; }
   kbd { @apply whitespace-nowrap border border-b-2 border-line bg-surface text-ink; }
-  article .example, article pre:not(.example pre), article table { @apply my-6; }
+  article .example, article > pre, article table, .command-block { @apply my-6; }
   article pre:not(.example pre) { @apply rounded-xl bg-night! p-5 text-violet-50; }
+  .command-block { @apply grid grid-cols-[minmax(0,1fr)_auto] items-start rounded-xl bg-night pr-3; }
+  .command-block > .copy-code { @apply mt-3 justify-self-end rounded-lg px-2 text-sm; }
+  .command-block > pre:first-child { @apply whitespace-pre-wrap wrap-anywhere max-sm:px-3; }
+  .command-block > .copy-code:first-child { @apply col-span-2; }
+  .command-block > .copy-code:first-child + pre { @apply pt-2; }
+  .line-actions { @apply flex flex-col items-end pt-2 text-[.875rem] leading-relaxed max-sm:text-[.78rem]; }
+  .line-actions .copy-code { @apply h-[1lh] w-8 justify-center; }
+  .inline-command { @apply inline-flex max-w-full items-center align-middle leading-normal; }
+  .inline-command code { @apply min-w-0; }
+  .inline-command .copy-code { @apply ml-0.5 size-6 shrink-0 justify-center rounded-md hover:bg-highlight; }
+  .inline-command svg { @apply size-3.5; }
+  :is(.inline-command, .line-actions) .copy-code { @apply relative p-0!; }
+  .inline-command .copy-code { @apply text-accent!; }
+  :is(.inline-command, .line-actions) .copy-code span { @apply sr-only; }
+  :is(.inline-command, .line-actions) .copy-code[data-feedback] span {
+    @apply not-sr-only absolute right-0 bottom-full z-10 rounded-md bg-primary px-2 py-1 text-xs text-white shadow-md;
+  }
+  article details .command-block { @apply mt-2; }
   article table { @apply w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-line bg-surface text-[.94rem] leading-relaxed; }
   article :is(th,td) { @apply px-4 py-3 text-left align-top; }
-  article th { @apply bg-tint/80 font-semibold whitespace-nowrap text-ink; }
+  article th { @apply bg-tint/80 font-semibold text-ink; }
   article td { @apply border-t border-line; }
   article td:first-child { @apply w-[38%] text-ink; }
   article td code { @apply bg-transparent p-0; }
