@@ -51,19 +51,20 @@ for (const heading of headings) {
       <details>
         <summary>Install the binary manually</summary>
         <p>Choose <strong>Manual</strong> above. Check <code>uname -m</code> if you’re unsure which binary to use. For <code>x86_64</code>, choose x64 or Intel. For <code>aarch64</code> or <code>arm64</code>, choose ARM64 or Apple silicon.</p>
-        <p>On Linux, install the dependencies first. These commands assume Wayland. On X11, replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
+        <p id="manual-install">On Linux, install the dependencies first. These commands assume Wayland. On X11, replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
         <strong>Debian / Ubuntu</strong>
-        <pre><code>sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 wl-clipboard</code></pre>
+        <pre><code>sudo apt install libgtk-4-1 libwebkitgtk-6.0-4 wl-clipboard</code></pre>
         <strong>Arch / Omarchy</strong>
-        <pre><code>sudo pacman -S --needed gtk3 webkit2gtk-4.1 wl-clipboard</code></pre>
+        <pre><code>sudo pacman -S --needed gtk4 webkitgtk-6.0 wl-clipboard</code></pre>
         <strong>Fedora / RHEL</strong>
-        <pre><code>sudo dnf install gtk3 webkit2gtk4.1 wl-clipboard</code></pre>
+        <pre><code>sudo dnf install gtk4 webkitgtk6.0 wl-clipboard</code></pre>
         <strong>openSUSE</strong>
-        <pre><code>sudo zypper install libgtk-3-0 libwebkit2gtk-4_1-0 wl-clipboard</code></pre>
+        <pre><code>sudo zypper install libgtk-4-1 libwebkitgtk-6_0-4 wl-clipboard</code></pre>
       </details>
       <details id="updating">
         <summary>Update Omaclip</summary>
-        <p>Quit Omaclip, then update the AUR package, rerun your install command or replace the macOS app. Your saved passphrase stays in place.</p>
+        <p>Quit Omaclip, then update the AUR package, rerun the installer or replace the macOS app. Your saved passphrase stays in place.</p>
+        <p>If you installed the Linux binary manually, <a href="#manual-install">install the dependencies for your distribution</a> before replacing the binary. Omaclip 0.12.0 and later require GTK 4 and WebKitGTK 6.0.</p>
       </details>
       <h3 id="first-launch">First launch</h3>
       <p>For local history only, use this command each time you start Omaclip:</p>

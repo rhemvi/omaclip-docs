@@ -123,10 +123,10 @@ Open a [GitHub issue](https://github.com/rhemvi/omaclip/issues) with the output 
 
 ## Build from source
 
-Install Go 1.27.5, Node.js 22 with npm, Git and [Task](https://taskfile.dev/). On macOS, install the Xcode Command Line Tools. On Linux, install a [clipboard tool](#installation), a C toolchain and the GTK 3 and WebKit2GTK 4.1 development files. On Debian or Ubuntu:
+Install Go 1.27.5, Node.js 22 with npm, Git and [Task](https://taskfile.dev/). On macOS, install the Xcode Command Line Tools. On Linux, install a [clipboard tool](#installation), a C toolchain and the GTK 4 and WebKitGTK 6.0 development files. On Debian or Ubuntu:
 
 ```sh
-sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
+sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
 ```
 
 Build and run a local copy without replacing your installed version:
