@@ -4,7 +4,7 @@ import CopyButton from './CopyButton.astro';
 const methods = [
   { name: 'AUR', code: 'yay -S omaclip-bin', note: 'Includes a launcher and icon for Arch Linux and Omarchy.' },
   { name: 'Script', code: 'curl -fsSL https://raw.githubusercontent.com/rhemvi/omaclip/master/install.sh | sh', note: 'Uses sudo to install Omaclip in /usr/local/bin and any required Linux packages.' },
-  { name: 'Manual', code: '', note: 'Installs the binary only. Requires Linux dependencies or macOS 13 or later.' },
+  { name: 'Manual', code: '' },
 ];
 const platforms = [
   ['Linux · x64', 'linux-amd64'], ['Linux · ARM64', 'linux-arm64'],
@@ -27,7 +27,11 @@ const manual = platforms.map(([, target]) => `curl -fL https://github.com/rhemvi
   {[...methods.slice(0, -1).map(method => method.code), ...manual].map((code, i) => (
     <pre hidden={i !== 0}><code>{code}</code></pre>
   ))}
-  {methods.map(({ note }, i) => <div class="hint" hidden={i !== 0}>{note}</div>)}
+  {methods.map(({ note }, i) => (
+    <div class="hint" hidden={i !== 0}>
+      {note ?? <>Installs the binary only. Requires <a class="underline underline-offset-2" href={`${import.meta.env.BASE_URL}docs/#manual-install`}>Linux dependencies</a> or macOS 13 or later.</>}
+    </div>
+  ))}
 </div>
 
 <script>
