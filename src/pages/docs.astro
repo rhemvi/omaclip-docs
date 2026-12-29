@@ -8,9 +8,10 @@ import { Content, getHeadings } from '../guide.md';
 import '../styles/docs.css';
 
 const headings = [
-  { depth: 2, slug: 'installation', text: 'Installation' },
-  { depth: 3, slug: 'first-launch', text: 'First launch' },
-  ...historyHeadings(), ...syncHeadings(), ...getHeadings(),
+  { depth: 2, slug: 'installation', text: 'Getting started' },
+  { depth: 3, slug: 'first-launch', text: 'Connect two computers' },
+  { depth: 2, slug: 'sync-and-privacy', text: 'Clipboard sync' },
+  ...syncHeadings(), ...historyHeadings(), ...getHeadings(),
 ];
 const chapters = [];
 for (const heading of headings) {
@@ -19,7 +20,7 @@ for (const heading of headings) {
 }
 ---
 
-<Page title="Omaclip documentation — Installation, shortcuts and sync" description="Install Omaclip on Linux or macOS, recover a previous copy, pin your favorite clips and share text and images between trusted computers.">
+<Page title="Omaclip documentation — Clipboard sync for Linux and macOS" description="Sync text and images between Linux and macOS computers over a local network or VPN. Set up Omaclip, browse remote clips and copy them with keyboard shortcuts.">
   <template id="command-copy"><CopyButton /></template>
   <div class="docs">
     <nav class="chapters" aria-label="Documentation">
@@ -36,22 +37,25 @@ for (const heading of headings) {
         ))}
       </div>
     </nav>
-    <article>
+    <article class="[&_.copy-code_span]:whitespace-nowrap max-[350px]:[&_td]:min-w-32">
       <h1>Omaclip documentation</h1>
-      <p class="lead">Omaclip keeps a history of the text and images you copy on Linux and macOS. Pin the clips you use often or sync recent copies between computers.</p>
-      <p><a href={`${import.meta.env.BASE_URL}#demo`}>Watch the 37-second demo</a> or jump to <a href="#keyboard-shortcuts">keyboard shortcuts</a> and <a href="#sync-and-privacy">sync</a>.</p>
-      <h2 id="installation">Installation</h2>
-      <p>On <strong>Arch Linux or Omarchy</strong>, use the AUR. You’ll also need <code>wl-clipboard</code> on Wayland or <code>xclip</code> on X11.</p>
-      <p>On <strong>other Linux distributions or macOS 13 and later</strong>, choose <strong>Script</strong>. Run the <a href="https://github.com/rhemvi/omaclip/blob/master/install.sh">installer</a> as your regular user.</p>
+      <p class="lead">Omaclip syncs clipboard history between Linux and macOS computers. Copy text or an image on your laptop, then click it in <strong>Remote Clipboard</strong> on your desktop.</p>
+      <p>On a local network, computers find each other automatically and sync directly over HTTPS. <a href={`${import.meta.env.BASE_URL}#demo`}>Watch the demo</a></p>
+      <h2 id="installation">Getting started</h2>
+      <p>Install Omaclip on both computers.</p>
+      <ul>
+        <li>On <strong>Arch Linux or Omarchy</strong>, choose <strong>AUR</strong>. Install <code>wl-clipboard</code> for Wayland or <code>xclip</code> for X11.</li>
+        <li>On <strong>other Linux distributions or macOS 13 and later</strong>, choose <strong>Script</strong>. Run the <a href="https://github.com/rhemvi/omaclip/blob/master/install.sh">installer</a> as your regular user.</li>
+      </ul>
       <InstallCommands />
       <details>
         <summary>Install as a macOS app</summary>
-        <p>Download the <a href="https://github.com/rhemvi/omaclip/releases/latest/download/omaclip-darwin-arm64.zip">Apple silicon ZIP</a> or <a href="https://github.com/rhemvi/omaclip/releases/latest/download/omaclip-darwin-amd64.zip">Intel ZIP</a>. Unzip it and move <code>omaclip.app</code> to Applications. Opening the app from Finder starts <a href="#set-a-passphrase">sync setup</a>. For the terminal commands below, use the script or manual install instead.</p>
+        <p>Download the <a href="https://github.com/rhemvi/omaclip/releases/latest/download/omaclip-darwin-arm64.zip">Apple silicon ZIP</a> or <a href="https://github.com/rhemvi/omaclip/releases/latest/download/omaclip-darwin-amd64.zip">Intel ZIP</a>. Unzip it and move <code>omaclip.app</code> to Applications.</p>
+        <p>In the terminal examples, replace <code>omaclip</code> with <code>/Applications/omaclip.app/Contents/MacOS/omaclip</code>.</p>
       </details>
       <details>
         <summary>Install the binary manually</summary>
-        <p>Choose <strong>Manual</strong> above. Check <code>uname -m</code> if you’re unsure which binary to use. For <code>x86_64</code>, choose x64 or Intel. For <code>aarch64</code> or <code>arm64</code>, choose ARM64 or Apple silicon.</p>
-        <p id="manual-install">On Linux, install the dependencies first. These commands assume Wayland. On X11, replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
+        <p id="manual-install">On Linux, install the packages for your distribution first. On X11, replace <code>wl-clipboard</code> with <code>xclip</code>.</p>
         <strong>Debian / Ubuntu</strong>
         <pre><code>sudo apt install libgtk-4-1 libwebkitgtk-6.0-4 wl-clipboard</code></pre>
         <strong>Arch / Omarchy</strong>
@@ -60,20 +64,27 @@ for (const heading of headings) {
         <pre><code>sudo dnf install gtk4 webkitgtk6.0 wl-clipboard</code></pre>
         <strong>openSUSE</strong>
         <pre><code>sudo zypper install libgtk-4-1 libwebkitgtk-6_0-4 wl-clipboard</code></pre>
-        <p>The manual command installs only the binary. For a launcher entry and icon, use the AUR package or the install script instead. On Linux, the script saves the <a href="https://github.com/rhemvi/omaclip/releases/latest/download/appicon.png">icon</a> at <code>~/.local/share/icons/hicolor/512x512/apps/omaclip.png</code> and the launcher at <code>~/.local/share/applications/omaclip.desktop</code> by default. If you set <code>XDG_DATA_HOME</code>, it replaces <code>~/.local/share</code> in both paths.</p>
+        <p>Choose <strong>Manual</strong> above and select the architecture reported by <code>uname -m</code>. Use x64 or Intel for <code>x86_64</code> and ARM64 or Apple silicon for <code>aarch64</code> or <code>arm64</code>.</p>
+        <p>For a Linux launcher and icon, use the AUR package or the install script.</p>
       </details>
-      <details id="updating">
+      <details>
         <summary>Update Omaclip</summary>
-        <p>Quit Omaclip, then update the AUR package, rerun the installer or replace the macOS app. Your saved passphrase stays in place.</p>
-        <p>If you installed the Linux binary manually, <a href="#manual-install">install the dependencies for your distribution</a> before replacing the binary. Omaclip 0.12.0 and later require GTK 4 and WebKitGTK 6.0.</p>
+        <p id="updating">Quit Omaclip, then update the AUR package, rerun the installer or replace the app or binary. Updates keep your saved passphrase.</p>
+        <p>For manual Linux upgrades to 0.12.0 or later, <a href="#manual-install">install GTK 4 and WebKitGTK 6.0</a> before replacing the binary.</p>
       </details>
-      <h3 id="first-launch">First launch</h3>
-      <p>For local history only, use this command each time you start Omaclip:</p>
-      <pre><code>omaclip --remote-clipboards-disable</code></pre>
-      <p>To sync across computers, open Omaclip from the launcher or run <code>omaclip</code>. Use the <a href="#set-a-passphrase">same passphrase</a> on each computer.</p>
-      <p>Copy text or an image in any app. To use it again, click its row in <strong>Clipboard</strong>, switch back to your app and paste.</p>
-      <History />
+      <h3 id="first-launch">Connect two computers</h3>
+      <ol>
+        <li>Connect both computers to the same local network. On each computer, open Omaclip from the launcher or run <code>omaclip</code> in a terminal.</li>
+        <li id="set-a-passphrase">Type the same passphrase (at least 8 characters) on both computers and choose <strong>Continue</strong>.</li>
+        <li>Leave Omaclip open on both computers. Copy a line of text on your laptop and check that it appears in <strong>Clipboard</strong>.</li>
+        <li>On your desktop, press <kbd>]</kbd> in Omaclip to open <strong>Remote Clipboard</strong>. Allow a few seconds for the line to appear under your laptop’s name.</li>
+        <li>Click the line, or highlight it with <kbd>↑</kbd> or <kbd>↓</kbd> and press <kbd>Enter</kbd>.</li>
+        <li>When you see <strong>Copied to clipboard</strong>, switch to a text editor and paste.</li>
+      </ol>
+      <p class="mt-4"><a href="#a-computer-is-missing">No remote peers found</a> · <a href="#no-content-yet">No content yet</a> · <a href="#manual-peers">Connect over a VPN</a></p>
+      <h2 id="sync-and-privacy">Clipboard sync</h2>
       <Sync />
+      <History />
       <Content />
       <a class="text-link" href="#top">Back to top ↑</a>
     </article>
@@ -114,7 +125,7 @@ for (const heading of headings) {
     }
   }
 
-  const command = /^(?:omaclip|uname|command|ip|ifconfig)(?:\s|$)|^--[a-z]/;
+  const command = /^(?:omaclip|\/Applications\/omaclip\.app\/Contents\/MacOS\/omaclip|uname|command|ip|ifconfig)(?:\s|$)|^--[a-z]/;
   for (const code of document.querySelectorAll('article :not(pre) > code')) {
     if (!command.test(code.textContent)) continue;
     const inline = document.createElement('span');
